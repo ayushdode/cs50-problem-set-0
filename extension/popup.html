@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  body{font:13px system-ui;width:260px;margin:10px}
+  label{display:block;margin:6px 0} button{margin:4px 4px 0 0}
+  .ok{color:#080}.bad{color:#b00}
+</style>
+<b>Food Price Capture</b>
+<label><input type="checkbox" id="enabled"> Capture on</label>
+<label><input type="checkbox" id="debug"> Debug mode (log all JSON, send nothing)</label>
+<div>Captured this session: <span id="captured">0</span> (failed: <span id="failed">0</span>)</div>
+<div>Debug log entries: <span id="dlog">0</span></div>
+<div>Backend: <span id="backend">checking…</span></div>
+<button id="dl">Download debug log</button><button id="clr">Clear log</button>
+<script src="popup.js"></script>

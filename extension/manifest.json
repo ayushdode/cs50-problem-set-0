@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Food Price Capture (local)",
+  "version": "0.1.0",
+  "description": "Passively records JSON that Swiggy/Zomato already load while you browse, and sends it to localhost only.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://*.swiggy.com/*",
+    "https://*.zomato.com/*",
+    "http://localhost:8000/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.swiggy.com/*", "https://*.zomato.com/*"],
+      "js": ["inject.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*.swiggy.com/*", "https://*.zomato.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Food Price Capture" }
+}

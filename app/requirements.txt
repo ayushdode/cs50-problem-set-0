@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+rapidfuzz
+pyyaml
+python-multipart
+pytesseract
+pillow
+pytest
+httpx
