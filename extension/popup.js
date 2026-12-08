@@ -1,9 +1,9 @@
 const $ = (id) => document.getElementById(id);
 async function refresh() {
   const l = await chrome.storage.local.get({ enabled: true, debug: false, debugLog: [] });
-  const s = await chrome.storage.session.get({ captured: 0, failed: 0 });
+  const s = await chrome.storage.session.get({ captured: 0, failed: 0, seen: 0 });
   $("enabled").checked = l.enabled; $("debug").checked = l.debug;
-  $("captured").textContent = s.captured; $("failed").textContent = s.failed;
+  $("captured").textContent = s.captured; $("failed").textContent = s.failed; $("seen").textContent = s.seen;
   $("dlog").textContent = l.debugLog.length;
 }
 for (const k of ["enabled", "debug"]) $(k).onchange = (e) => chrome.storage.local.set({ [k]: e.target.checked });

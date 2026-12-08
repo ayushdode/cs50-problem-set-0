@@ -14,7 +14,9 @@ async function bump(key) {
   await chrome.storage.session.set({ [key]: s[key] + 1 });
 }
 
-async function onCapture(m) {
+async function onCapture(m, tabUrl) {
+  await bump("seen"); // diagnostic: reached the service worker, before any filtering
+  try { m.url = new URL(m.url, tabUrl).href; } catch { return; } // relative URLs
   const { enabled = true, debug = false } = await chrome.storage.local.get(["enabled", "debug"]);
   if (!enabled) return;
   const source = sourceOf(m.url);
@@ -46,4 +48,4 @@ async function onCapture(m) {
   }
 }
 
-chrome.runtime.onMessage.addListener((m) => { if (m.type === "capture") onCapture(m); });
+chrome.runtime.onMessage.addListener((m, sender) => { if (m.type === "capture") onCapture(m, sender.tab?.url); });
