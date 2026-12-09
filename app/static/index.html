@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Food compare</title>
+<style>body{font:15px system-ui;max-width:640px;margin:2em auto}input,textarea{width:100%;margin:4px 0}pre{background:#eee;padding:8px;white-space:pre-wrap}</style>
+<h2>Fetch a Swiggy / Zomato JSON URL</h2>
+<p>In your browser, open the site logged in, F12 → Network → Fetch/XHR, click a menu/list request, copy its URL and the <code>cookie</code> request header. One request per click; nothing is stored except the response.</p>
+<input id="url" placeholder="https://www.swiggy.com/...">
+<textarea id="cookie" rows="3" placeholder="cookie header (optional, sent once, not saved)"></textarea>
+<input id="ua" placeholder="user-agent (optional, copy from the same request)">
+<button id="go">Fetch &amp; store</button>
+<pre id="out"></pre>
+<script>
+go.onclick = async () => {
+  out.textContent = "…";
+  const r = await fetch("/fetch", {method:"POST", headers:{"content-type":"application/json"},
+    body: JSON.stringify({url: url.value, cookie: cookie.value, user_agent: ua.value})});
+  out.textContent = r.ok ? "stored: " + JSON.stringify(await r.json()) : "error: " + (await r.json()).detail;
+};
+</script>
